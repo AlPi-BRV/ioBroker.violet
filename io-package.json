@@ -193,6 +193,7 @@
     "readme": "https://github.com/AlPi-BRV/ioBroker.violet/blob/main/README.md",
     "loglevel": "info",
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "climate-control",
     "compact": true,
     "connectionType": "local",

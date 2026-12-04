@@ -23,6 +23,7 @@ const {
     CHANNELS,
 } = require('./lib/datapoints');
 const { mapVioletConfig, configChanges, fetchVioletConfig } = require('./lib/violetconfig');
+const { registerUsedResource } = require('./lib/usedResources');
 const { VolumeCounter, flowConfig, currentFlow } = require('./lib/volume');
 const { HeatCounter, heatConfig } = require('./lib/heat');
 const { names, pick } = require('./lib/i18n');
@@ -1149,7 +1150,10 @@ class Violet extends utils.Adapter {
             }
         });
         this.server.on('error', e => this.log.error(`Pool display could not be started on port ${port}: ${e.message}`));
-        this.server.listen(port, () => this.log.info(`Pool display available at http://<ioBroker-IP>:${port}/`));
+        this.server.listen(port, () => {
+            this.log.info(`Pool display available at http://<ioBroker-IP>:${port}/`);
+            registerUsedResource(this, 'tcpPort', { port }).catch(() => {});
+        });
     }
 
     onUnload(callback) {
