@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "violet",
-    "version": "0.8.0",
+    "version": "0.8.1",
     "news": {
+      "0.8.1": {
+        "en": "Messages already confirmed on the Violet are no longer counted as new; the used port of the pool display is reported to js-controller",
+        "de": "An der Violet bereits bestätigte Meldungen zählen nicht mehr als neu; der Port des Pool-Displays wird an den js-controller gemeldet",
+        "ru": "Сообщения, уже подтверждённые на Violet, больше не считаются новыми; используемый порт дисплея бассейна сообщается js-controller",
+        "pt": "Mensagens já confirmadas no Violet deixam de contar como novas; a porta usada pelo display da piscina é comunicada ao js-controller",
+        "nl": "Meldingen die al op de Violet zijn bevestigd, tellen niet meer als nieuw; de gebruikte poort van het zwembaddisplay wordt aan js-controller gemeld",
+        "fr": "Les messages déjà confirmés sur la Violet ne sont plus comptés comme nouveaux ; le port utilisé par l'affichage de la piscine est signalé au js-controller",
+        "it": "I messaggi già confermati sulla Violet non vengono più contati come nuovi; la porta usata dal display della piscina viene comunicata al js-controller",
+        "es": "Los mensajes ya confirmados en la Violet ya no se cuentan como nuevos; el puerto usado por la pantalla de la piscina se comunica al js-controller",
+        "pl": "Komunikaty już potwierdzone na Violet nie są liczone jako nowe; używany port wyświetlacza basenu jest zgłaszany do js-controller",
+        "uk": "Повідомлення, вже підтверджені на Violet, більше не вважаються новими; використаний порт дисплея басейну повідомляється js-controller",
+        "zh-cn": "已在 Violet 上确认的消息不再计为新消息；泳池显示屏使用的端口会报告给 js-controller"
+      },
       "0.8.0": {
         "en": "BREAKING: all object IDs are now English (e.g. wasser.chlor → water.chlorine, pumpe.schalten → pump.switch) – existing data points are moved automatically on the first start (last value and history settings are kept), please adapt scripts and visualizations; foreign states only taken over when acknowledged; new data point pump.flow_rate (calculated flow rate)",
         "de": "ACHTUNG: alle Objekt-IDs sind jetzt englisch (z. B. wasser.chlor → water.chlorine, pumpe.schalten → pump.switch) – vorhandene Datenpunkte werden beim ersten Start automatisch umgezogen (letzter Wert und History-Einstellungen bleiben erhalten), bitte Skripte und Visualisierungen anpassen; fremde Datenpunkte werden nur noch bestätigt (ack) übernommen; neuer Datenpunkt pump.flow_rate (berechnete Förderleistung)",
@@ -80,19 +93,6 @@
         "pl": "Konserwacja: zalecenia kontroli repozytorium ioBroker (admin 7.6.20, testy z Node.js 26, tłumaczenia w krótkim formacie)",
         "uk": "Обслуговування: рекомендації перевірки репозиторію ioBroker (admin 7.6.20, тести з Node.js 26, файли перекладів у короткому форматі)",
         "zh-cn": "维护：ioBroker 仓库检查建议（admin 7.6.20、Node.js 26 测试、简短格式的翻译文件）"
-      },
-      "0.6.8": {
-        "en": "Fix: water values stayed frozen for about 2 hours after the pump started (time zone in PUMP_LAST_ON)",
-        "de": "Korrektur: Wasserwerte blieben nach Pumpenstart rund 2 Stunden eingefroren (Zeitzone in PUMP_LAST_ON)",
-        "ru": "Исправлено: показатели воды оставались замороженными ~2 часа после запуска насоса (часовой пояс в PUMP_LAST_ON)",
-        "pt": "Correção: valores da água ficavam congelados cerca de 2 horas após ligar a bomba (fuso horário em PUMP_LAST_ON)",
-        "nl": "Oplossing: waterwaarden bleven na het starten van de pomp ca. 2 uur bevroren (tijdzone in PUMP_LAST_ON)",
-        "fr": "Correctif : valeurs de l’eau figées env. 2 heures après le démarrage de la pompe (fuseau horaire dans PUMP_LAST_ON)",
-        "it": "Correzione: valori dell’acqua congelati per circa 2 ore dopo l’avvio della pompa (fuso orario in PUMP_LAST_ON)",
-        "es": "Corrección: los valores del agua quedaban congelados unas 2 horas tras arrancar la bomba (zona horaria en PUMP_LAST_ON)",
-        "pl": "Poprawka: wartości wody pozostawały zamrożone ok. 2 godziny po uruchomieniu pompy (strefa czasowa w PUMP_LAST_ON)",
-        "uk": "Виправлено: показники води залишалися замороженими ~2 години після запуску насоса (часовий пояс у PUMP_LAST_ON)",
-        "zh-cn": "修复：水泵启动后水质值约 2 小时保持冻结（PUMP_LAST_ON 中的时区）"
       }
     },
     "messages": [

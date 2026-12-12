@@ -551,7 +551,8 @@ class Violet extends utils.Adapter {
      * Meldungen der Violet
      *   1. Wahl: GET /getNotifications?ALL  (Warnungen, Alarme, Erinnerungen)
      *   Rückfall: Änderung von last_error_id aus getReadings
-     *   „Quittieren“ wirkt nur in ioBroker – die Violet selbst wird nicht verändert.
+     *   Offen = an der Violet nicht bestätigt (GUI_STATE ≠ CONFIRMED) und nicht in ioBroker quittiert.
+     *   „Quittieren“ in ioBroker verändert die Violet nicht.
      * ------------------------------------------------------------------ */
     async pollMessages(data) {
         const now = Date.now();
@@ -599,7 +600,9 @@ class Violet extends utils.Adapter {
         this.msg.entries = entries;
 
         const newest = entries[0];
-        if (!this.msg.acked && newest) {
+        // Liefert die Violet den Quittierstatus (GUI_STATE), zählt nur, was dort noch nicht bestätigt ist
+        const violetState = entries.some(e => e.open !== null);
+        if (!this.msg.acked && newest && !violetState) {
             // erster Start: vorhandene (alte) Meldungen nicht als neu melden
             this.msg.acked = newest.sig;
             await this.setStateAsync('messages.acknowledged', newest.sig, true);
@@ -607,7 +610,8 @@ class Violet extends utils.Adapter {
         let count = 0;
         if (newest && newest.sig !== this.msg.acked) {
             const idx = entries.findIndex(e => e.sig === this.msg.acked);
-            count = idx === -1 ? Math.min(entries.length, 99) : idx;
+            const fresh = idx === -1 ? entries : entries.slice(0, idx);
+            count = Math.min(violetState ? fresh.filter(e => e.open).length : fresh.length, 99);
         }
         await this.writeMessageStates(count);
     }
@@ -623,6 +627,9 @@ class Violet extends utils.Adapter {
                 const time = String(v.TIME || v.time || '');
                 const text = String(v.TEXT || v.text || '').trim();
                 const type = String(v.TYPE || v.type || '').toUpperCase();
+                // GUI_STATE: CONFIRMED = an der Violet quittiert; fehlt das Feld (ältere Firmware) → null
+                const gui = v.GUI_STATE ?? v.gui_state;
+                const open = gui === undefined || gui === null ? null : String(gui).toUpperCase() !== 'CONFIRMED';
                 let ts = 0;
                 const m = date.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/) || null;
                 const iso = m ? `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}` : date;
@@ -630,7 +637,16 @@ class Violet extends utils.Adapter {
                 if (Number.isFinite(parsed)) {
                     ts = parsed;
                 }
-                return { key: Number(k) || 0, ts, date, time, type, text, sig: `${date} ${time}|${text}` };
+                return {
+                    key: Number(String(k).replace(/\D/g, '')) || 0,
+                    ts,
+                    date,
+                    time,
+                    type,
+                    text,
+                    open,
+                    sig: `${date} ${time}|${text}`,
+                };
             });
         list.sort((a, b) => b.ts - a.ts || b.key - a.key);
         return list.slice(0, 50);
@@ -647,7 +663,9 @@ class Violet extends utils.Adapter {
             'messages.time': newest ? `${newest.date} ${newest.time}`.trim() : '',
             'messages.type': newest ? newest.type : '',
             'messages.list': JSON.stringify(
-                this.msg.entries.slice(0, 20).map(({ date, time, type, text }) => ({ date, time, type, text })),
+                this.msg.entries
+                    .slice(0, 20)
+                    .map(({ date, time, type, text, open }) => ({ date, time, type, text, open })),
             ),
         };
         for (const [id, v] of Object.entries(vals)) {

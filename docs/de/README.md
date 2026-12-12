@@ -142,10 +142,10 @@ Der Adapter liest die Meldungen einmal pro Minute über `GET /getNotifications?A
 | `messages.active` | `true`, wenn eine neue, noch nicht quittierte Meldung vorliegt – ideal für ein Signalbild in der Visualisierung |
 | `messages.count` | Anzahl neuer Meldungen |
 | `messages.text`, `.time`, `.type` | letzte Meldung |
-| `messages.list` | die letzten 20 Meldungen als JSON |
+| `messages.list` | die letzten 20 Meldungen als JSON (`open`: an der Violet noch nicht bestätigt) |
 | `messages.acknowledge` | Taster: in ioBroker quittieren |
 
-Das Quittieren wirkt nur in ioBroker – Meldungen, die auf der Violet bestätigt werden müssen, werden weiterhin dort bestätigt.
+Eine Meldung gilt als neu, solange sie weder an der Violet bestätigt (`GUI_STATE` aus `getNotifications`) noch in ioBroker quittiert ist. Das Quittieren in ioBroker verändert an der Violet nichts. Ältere Firmware ohne `GUI_STATE`: Es zählt nur die Quittierung in ioBroker.
 Im Pool-Display erscheint eine neue Meldung als blinkender gelber Punkt in der Fußzeile; ein Klick öffnet die Violet in einem neuen Fenster und quittiert die Meldung in ioBroker.
 
 ## Pool-Display
