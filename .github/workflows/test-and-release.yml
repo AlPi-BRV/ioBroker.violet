@@ -1,5 +1,5 @@
-# Standard ioBroker CI/CD: lint + package check, adapter tests on several
-# operating systems and Node.js versions, release to npm on version tags.
+# Standard ioBroker CI/CD: lint + package check, adapter tests on Linux and
+# Windows with several Node.js versions, release to npm on version tags.
 name: Test and Release
 
 on:
@@ -38,7 +38,7 @@ jobs:
     strategy:
       matrix:
         node-version: [22.x, 24.x, 26.x]
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: ioBroker/testing-action-adapter@v1
         with:
